@@ -29,12 +29,12 @@ export default {
       difficulty: 2,
       ratings: { leveling: 5, solo: 5, group: 3, pvp: 4, raid: 3 },
       summary:
-        'Affliction is the best warlock leveling spec. Instant Corruption, Siphon Life and Drain Life keep you topped off while your Voidwalker tanks, so you almost never stop to eat. Nightfall procs give free instant Shadow Bolts, Pandemic and Malevolence let DoTs crit hard, and the 31-point Wrack amplifies all your other DoTs. Strong in PvP with lots of pressure.',
+        'Affliction is the best warlock leveling spec. Instant Corruption, Siphon Life and Drain Life keep you topped off while your Voidwalker tanks, so you almost never stop to eat. Nightfall procs give free instant Shadow Bolts, Pandemic and Malevolence let DoTs crit hard, and the 31-point Wrack is a 6-second channel that makes Corruption, Siphon Life and Bane of Agony tick twice as fast. Strong in PvP with lots of pressure.',
       pros: [
         'Near-zero downtime leveling with Drain Life & Siphon Life',
         'Instant-cast DoTs work while moving',
         'Multi-dotting lets you fight several mobs at once',
-        'Wrack amplifies all your other DoTs for a big burst window',
+        'Wrack doubles the speed of your damage over time while you channel it',
       ],
       cons: [
         'Debuff slot limits in raids constrain DoTs',

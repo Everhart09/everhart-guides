@@ -5,7 +5,7 @@
 // behind; `source: 'notes'` marks racials that only exist in the notes so far). `changed` says what Blizzard changed late in
 // the beta, so players who remember the earlier version can see why it differs. Race/class combinations follow Forever's character creation.
 // Forever gives every race two active and two passive racials; the old weapon-skill and resistance racials are gone.
-export const RACIALS_AS_OF = 'October 26–27, 2026 beta notes (final pre-launch pass)';
+export const RACIALS_AS_OF = 'November 2, 2026 launch notes (the Oct 26–27 pass, confirmed at launch)';
 
 // ── Racials ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 // id = Forever spell id. text = the official tooltip (cooldowns included for actives).

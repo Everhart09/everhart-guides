@@ -98,6 +98,7 @@ export default function TalentPlanner({ cls, spec, picks, mode = 'endgame', onMo
           {credit && (
             <p className="bw-source">
               Based on {credit.by}&apos;s guide on {credit.site}, updated {new Date(`${credit.updated}T12:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}.{' '}
+              {credit.note && <>{credit.note}. </>}
               <a href={credit.url} target="_blank" rel="noreferrer">View their guide <Icon name="arrow" size={11} /></a>
             </p>
           )}

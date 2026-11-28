@@ -889,11 +889,11 @@ export const LEVEL_ROTATIONS = {
       'Shadow Mastery boosts all your Shadow damage, and Drain Life keeps you topped up between pulls.'],
       [40, 'Wrack', [
         ['DoTs up', 'Keep them ticking.'],
-        ['**Wrack** — boosts your other DoTs by 10%', 'A Forever ability that strengthens your damage over time.'],
+        ['**Wrack** with all DoTs up', 'A 6-second channel: while it lasts, Corruption, Siphon Life and Bane of Agony tick twice as fast.'],
         ['**Drain Life** with all DoTs ticking', 'Your sustain.'],
         ['**Death Coil** (42) for emergencies', 'Fear plus heal.'],
       ], '',
-      'This is the Affliction setup you will use at 60: every damage over time spell up, Wrack to boost them and Drain Life for sustain.'],
+      'This is the Affliction setup you will use at 60: every damage over time spell up, Wrack to make them tick faster, and Drain Life for sustain.'],
     ],
     demonology: [
       [30, 'Demonic Sacrifice', [
@@ -1017,21 +1017,21 @@ export const LEVEL_ROTATIONS = {
         ['**Wrath** filler', 'Your quicker spell.'],
       ], '',
       'Two damage over time spells tick while you cast Starfire and Wrath.'],
-      [34, 'Improved Starfire', [
+      [34, "Nature's Grace", [
         ['**Moonfire** + **Insect Swarm**', 'Damage over time.'],
-        ['**Starfire** for big hits', "Improved Starfire makes it faster, and Nature's Grace (38) speeds up your next cast after a crit."],
+        ['**Starfire** for big hits', "Starlight Wrath makes it faster, and Nature's Grace speeds up your next cast after a crit."],
         ['**Wrath** filler', 'Your quicker spell.'],
       ], '',
-      'Starfire becomes a fast, heavy hitter.'],
-      [39, 'Eclipse', [
+      'Crits now speed up your next cast, so Starfire and Wrath chain quickly.'],
+      [35, 'Eclipse', [
         ['**Moonfire** + **Insect Swarm**', 'Your damage over time.'],
         ['**Wrath** to build Eclipse charges', 'Each Wrath makes your next 2 Starfires 0.5 sec faster, up to 4 charges.'],
         ['**Starfire** with Eclipse charges', 'Spend the charges on faster Starfires.'],
         ['**Hurricane** for packs', 'AoE damage.'],
       ], '',
       'Eclipse links Wrath and Starfire: build charges with Wrath, then spend them on faster Starfires.'],
-      [48, 'Moonkin Form', [
-        ['**Moonkin Form** on', 'More armor and crit for your spells.'],
+      [40, 'Moonkin Form', [
+        ['**Moonkin Form** on', '10% more Arcane and Nature damage, more armor and crit for your spells.'],
         ['**Moonfire** + **Insect Swarm**', 'Your damage over time.'],
         ['**Wrath** → **Starfire** (Eclipse)', 'Your core cycle.'],
         ['**Hurricane** for packs', 'AoE damage.'],

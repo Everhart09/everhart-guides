@@ -393,7 +393,7 @@ export const ROTATION_WHY = {
     '**Hurricane** (40)': 'Channelled AoE.',
     'Root kiting with **Entangling Roots**': 'Root, step back, keep casting.',
     "**Nature's Swiftness** isn't in this build — use **Barkskin** for defense": 'Barkskin reduces damage and stops pushback.',
-    '**Innervate** yourself when dry': 'Restores your mana.',
+    '**Innervate** a healer: Dreamstate gives you the full effect too': "Your healer gets the mana, and so do you. Innervate yourself instead when you're solo.",
   },
   'druid/restoration': {
     '**Rejuvenation** on the tank before pull': 'Healing starts as damage starts.',

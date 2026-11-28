@@ -4,6 +4,7 @@ import { CLASSES, getClass } from '../data/classes/index.js';
 import { ClassEmblem } from '../components/GameIcon.jsx';
 import { Icon } from '../components/icons.jsx';
 import { PatchItem, itemText } from './PatchNotes.jsx';
+import { rememberHotfixDate } from '../lib/hotfixes.js';
 
 const SEEN_KEY = 'everhart.hotfixes.seen';
 const readSeen = () => { try { return localStorage.getItem(SEEN_KEY) ?? ''; } catch { return ''; } };
@@ -28,7 +29,7 @@ export default function Hotfixes({ nav }) {
     setStatus({ error: res?.error ?? null });
   };
   useEffect(() => { load(false); }, []);
-  useEffect(() => { if (data.days[0]) writeSeen(data.days[0].date); }, [data]);
+  useEffect(() => { if (data.days[0]) { writeSeen(data.days[0].date); rememberHotfixDate(data.days[0].date); } }, [data]);
 
   const days = useMemo(() => {
     const q = query.trim().toLowerCase();

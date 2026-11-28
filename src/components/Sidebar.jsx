@@ -7,6 +7,7 @@ import { toggleFavorite, usePrefs } from '../lib/prefs.js';
 import { useAppUpdate } from '../lib/appUpdate.js';
 import { PATCH } from '../data/patchNotes.js';
 import { isBetaOver } from '../data/release.js';
+import { useLatestHotfixDate } from '../lib/hotfixes.js';
 import { pageInfo, pageKey } from '../lib/pages.js';
 
 function FavIcon({ info }) {
@@ -22,6 +23,10 @@ export default function Sidebar({ route, nav }) {
   const current = pageKey(route);
   const favs = favorites.map((key) => ({ key, info: pageInfo(key) })).filter((f) => f.info);
   const app = useAppUpdate();
+  // The badge shows Blizzard's newest post: patch notes, or a hotfix day if that's newer (and opens that tab).
+  const hotfix = useLatestHotfixDate();
+  const hotfixNewer = isBetaOver() && hotfix > PATCH.date;
+  const newsDate = hotfixNewer ? hotfix : PATCH.date;
   const updateDot = !updatesSupported() ? '' : app.state === 'ready' || needsUpdate(result) ? 'update' : status === 'checking' ? 'checking' : result ? 'ok' : '';
 
   return (
@@ -32,8 +37,8 @@ export default function Sidebar({ route, nav }) {
       <button className={`side-home ${route.view === 'picker' ? 'active' : ''}`} onClick={nav.picker}>
         <Icon name="star" size={16} /> Class Picker
       </button>
-      <button className={`side-home ${route.view === 'patch' || route.view === 'beta' ? 'active' : ''}`} onClick={() => nav.patch()}>
-        <Icon name="check" size={16} /> {isBetaOver() ? 'Patch Notes' : 'News & Beta'} <span className="side-new">{new Date(PATCH.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+      <button className={`side-home ${route.view === 'patch' || route.view === 'beta' ? 'active' : ''}`} onClick={() => nav.patch(hotfixNewer ? 'hotfixes' : 'notes')} title={hotfixNewer ? 'Latest hotfixes' : 'Latest patch notes'}>
+        <Icon name="check" size={16} /> {isBetaOver() ? 'Patch Notes' : 'News & Beta'} <span className="side-new">{new Date(newsDate + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
       </button>
 
       <div className="side-label">Tools</div>

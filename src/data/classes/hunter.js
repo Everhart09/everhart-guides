@@ -200,12 +200,12 @@ export default {
       consumables: ['Elixir of the Mongoose', 'Free Action Potion', 'Major Mana Potion'],
       build: [
         ['Improved Tracking', 5], ['Savage Strikes', 2], ['Survivalist', 3], ['Surefooted', 3],
-        ['Clever Traps', 2], ["Predator's Edge", 5], ['Strider Kick', 1], ['Expose Prey', 2],
-        ['Resourcefulness', 2], ['Lightning Reflexes', 5], ['Lacerating Strikes', 1], ['Lethal Attacks', 5],
-        ['Careful Aim', 5], ['Improved Stings', 3], ['Lone Wolf', 1], ['Improved Arcane Shot', 1],
-        ['Trueshot Aura', 1], ['Mortal Shots', 4],
+        ['Clever Traps', 2], ["Predator's Edge", 5], ["Survivalist's Discipline", 2], ['Expose Prey', 2],
+        ['Strider Kick', 1], ['Resourcefulness', 1], ['Lightning Reflexes', 4], ['Lacerating Strikes', 1],
+        ['Lethal Attacks', 5], ['Careful Aim', 5], ['Lone Wolf', 1], ['Improved Stings', 3],
+        ['Efficiency', 1], ['Trueshot Aura', 1], ['Mortal Shots', 4],
       ],
-      // Levels 10–59 (LudiDeo: Leveling 2H Weave (2026-11-17)); respec into `build` at 60.
+      // Levels 10–59 (LudiDeo: Leveling 2H Weave, 2026-11-17); respec into `build` at 60.
       levelingBuild: [
         ['Improved Tracking', 5], ['Savage Strikes', 2], ['Survivalist', 3], ['Surefooted', 3],
         ['Clever Traps', 2], ["Predator's Edge", 5], ['Strider Kick', 1], ['Expose Prey', 2],

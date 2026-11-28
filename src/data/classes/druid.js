@@ -95,7 +95,7 @@ export default {
       difficulty: 3,
       ratings: { leveling: 3, solo: 3, group: 3, pvp: 4, raid: 2 },
       summary:
-        'Balance turns the druid into a caster. Moonkin Form adds armor and a party crit aura, Vengeance makes Starfire crits hit enormously hard, Eclipse lets Wrath speed up your next Starfires, and Nature\'s Grace speeds up your casting. Fun and bursty in PvP, but mana-hungry and limited in raid demand.',
+        'Balance turns the druid into a caster. Starlight Wrath speeds up Wrath and Starfire, Moonkin Form adds 10% Arcane and Nature damage, armor and a party crit aura, Vengeance makes crits hit enormously hard, and Eclipse adds Wrath crit and speeds up your next Starfires. Since the November 25 hotfix, Dreamstate gives you the full effect of any Innervate you cast on a healer, which fixes most of Balance\'s mana problems in raids.',
       pros: [
         'Big Starfire crits — strong burst',
         'Moonkin Form armor makes you sturdy for a caster',
@@ -103,7 +103,7 @@ export default {
         'Still able to heal and battle-res',
       ],
       cons: [
-        'Mana-inefficient; runs dry fast',
+        'Mana-hungry while leveling (Dreamstate only helps in groups)',
         'Can\'t heal in Moonkin Form',
         'Rarely wanted in raids',
         'Weak gear availability for Balance',
@@ -123,7 +123,7 @@ export default {
         opener: ['**Entangling Roots** from range (vs melee)', '**Starfire**', '**Moonfire** + **Insect Swarm**'],
         single: ['**Moonfire** + **Insect Swarm** up', '**Wrath** to build Eclipse charges', '**Starfire** with Eclipse charges for fast big hits'],
         aoe: ['**Hurricane** (40)', 'Root kiting with **Entangling Roots**'],
-        cooldowns: ['**Nature\'s Swiftness** isn\'t in this build — use **Barkskin** for defense', '**Innervate** yourself when dry'],
+        cooldowns: ['**Nature\'s Swiftness** isn\'t in this build — use **Barkskin** for defense', '**Innervate** a healer: Dreamstate gives you the full effect too'],
         notes: ['Keep **Mark of the Wild** & **Thorns** up', 'Stand in Moonkin Form for the party crit aura'],
       },
       leveling: [
@@ -135,20 +135,21 @@ export default {
         { name: 'Alchemy', why: 'Mana potions' },
       ],
       consumables: ['Greater Arcane Elixir', 'Major Mana Potion', 'Brilliant Wizard Oil'],
+      // Adapted from <Progress> Babyhoof's Mobalytics guide for the Nov 25 Balance changes.
       build: [
-        ['Improved Wrath', 5], ['Moonglow', 3], ['Improved Moonfire', 2], ["Nature's Majesty", 2],
-        ["Nature's Splendor", 1], ["Nature's Reach", 2], ['Insect Swarm', 1], ["Nature's Focus", 5],
-        ['Reflection', 3], ['Improved Starfire', 4], ["Nature's Grace", 1], ['Eclipse', 3],
-        ['Improved Starfire', 1], ['Moonfury', 5], ['Moonkin Form', 1], ['Naturalist', 5],
-        ['Genesis', 2], ['Vengeance', 5],
+        ['Starlight Wrath', 5], ['Moonglow', 3], ['Moon and Stars', 2], ["Nature's Majesty", 2],
+        ["Nature's Splendor", 1], ["Nature's Reach", 2], ['Insect Swarm', 1], ['Vengeance', 5],
+        ["Nature's Grace", 1], ['Eclipse', 3], ['Dreamstate', 5], ['Moonkin Form', 1],
+        ['Genesis', 2], ["Nature's Focus", 5], ['Reflection', 3], ['Naturalist', 5],
+        ['Heart of the Wild', 5],
       ],
-      // Levels 10–59 (<Progress> Babyhoof: Leveling (2026-11-05)); respec into `build` at 60.
+      // Levels 10–59; respec into `build` at 60.
       levelingBuild: [
-        ['Improved Wrath', 5], ['Moonglow', 3], ['Improved Moonfire', 2], ["Nature's Majesty", 2],
-        ["Nature's Splendor", 1], ["Nature's Reach", 2], ['Insect Swarm', 1], ["Nature's Focus", 5],
-        ['Reflection', 3], ['Improved Starfire', 4], ["Nature's Grace", 1], ['Eclipse', 3],
-        ['Improved Starfire', 1], ['Moonfury', 5], ['Moonkin Form', 1], ['Naturalist', 5],
-        ['Genesis', 5], ['Vengeance', 2],
+        ['Starlight Wrath', 5], ['Moonglow', 3], ['Moon and Stars', 2], ["Nature's Majesty", 2],
+        ["Nature's Splendor", 1], ["Nature's Reach", 2], ['Insect Swarm', 1], ['Improved Entangling Roots', 3],
+        ['Vengeance', 5], ["Nature's Grace", 1], ['Eclipse', 3], ['Genesis', 2],
+        ['Moonkin Form', 1], ['Genesis', 3], ["Nature's Focus", 5], ['Reflection', 3],
+        ['Naturalist', 5], ['Heart of the Wild', 4],
       ],
     },
     {

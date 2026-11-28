@@ -276,7 +276,7 @@ function introOf(cooked) {
 }
 
 // Blizzard sometimes follows a build's notes with a short post that only adds a few lines to it.
-const ADDENDUM = /updated the previous post|additional updates|additions that were intended|in addition to the (previous|above)/i;
+const ADDENDUM = /updated the previous post|(added|adding) (this|these|a) (section|sections|notes?) to the previous post|additional updates|additions that were intended|in addition to the (previous|above)/i;
 
 /** Sections of b merged into a: same section and group, duplicate lines dropped. */
 function mergeSections(a, b) {
@@ -296,7 +296,7 @@ function mergeSections(a, b) {
 }
 
 // Bump when the conversion improves, so notes imported by an older version are re-imported once.
-const PARSER_VERSION = 2;
+const PARSER_VERSION = 3;
 
 /** Downloads and converts the newest notes. `previous` is the PATCH being replaced (for the "previous build" box). */
 async function fetchPatchNotes(previous = null) {

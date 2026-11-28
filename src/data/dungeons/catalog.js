@@ -367,7 +367,7 @@ export const CATALOG = [
     bosses: [],
   },
   {
-    id: 'city-of-dalaran', name: 'City of Dalaran', short: 'CoD', zone: 16560, levels: [28, 35], side: 'C', isNew: true, status: 'later',
+    id: 'city-of-dalaran', name: 'City of Dalaran', short: 'CoD', zone: 16560, levels: [28, 35], side: 'C', isNew: true,
     location: 'Alterac Mountains — Dalaran, now rebuilt',
     summary: 'The rebuilt city of the Kirin Tor, seen for the first time in Classic now that its violet barrier is down. Threats have overrun the city. It isn\'t open yet; this is early information.',
     getThere: 'Alliance enter through the Dalaran sewers after the run up from Hillsbrad. Horde use a special tunnel; at least one group member needs the access item to open the gate. Swimming from Silverpine is quickest.',

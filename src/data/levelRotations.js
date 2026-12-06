@@ -462,7 +462,7 @@ export const LEVEL_ROTATIONS = {
         ['**Eviscerate** at 5', 'Your finisher.'],
       ], 'Seal Fate makes crit your best stat.',
       'Seal Fate turns crits into extra combo points, so crit is now your most valuable stat.'],
-      [40, 'Mutilate', [
+      [42, 'Mutilate', [
         ['**Mutilate** to build: two daggers, 2 combo points', 'Hits with both daggers and gives two combo points at once, plus more when it crits.'],
         ['**Slice and Dice** up', 'Keep it running.'],
         ['**Eviscerate** at 5', 'Your finisher.'],
@@ -603,7 +603,7 @@ export const LEVEL_ROTATIONS = {
         ['**Divine Spirit** on casters', 'More Spirit means more mana regen for your group.'],
       ], '',
       'Soul Warding makes Shield your main spell. Use it freely.'],
-      [31, 'Penance', [
+      [35, 'Penance', [
         ['**Penance** on cooldown', 'A channeled burst of heals (or damage when soloing).'],
         ['**Power Word: Shield** first — Renewed Hope adds crit to heals on shielded targets', 'Shield first, then heal for more crits.'],
         ['**Flash Heal** / **Heal**', 'Your other heals.'],
@@ -987,7 +987,7 @@ export const LEVEL_ROTATIONS = {
       [34, 'Lacerate', [
         ['Bear: **Lacerate** to stack a bleed and build threat', 'Forever\'s new bear bleed. Stack it on the target you are tanking.'],
         ['Cat: **Shred** / **Claw** to 5', 'Build combo points.'],
-        ['**Rip** + **Rake** bleeds (Rend and Tear at 40)', 'Keep bleeds up; Rend and Tear makes every attack hit bleeding targets harder.'],
+        ['**Rip** + **Rake** bleeds', 'Keep bleeds up; from 40, Rend and Tear makes every attack hit bleeding targets harder.'],
       ], '',
       'Lacerate gives Bear Form a stacking bleed, which also powers Rend and Tear once you have it.'],
       [45, 'Primal Bite', [

@@ -4,7 +4,8 @@
 //    some are deliberate, like "Preparation isn't in this build")
 //  - milestones: trainer abilities named in a class's milestones must be learned at that level
 import { CLASSES } from '../src/data/classes/index.js';
-import { LEVEL_ROTATIONS } from '../src/data/levelRotations.js';
+import { LEVEL_ROTATIONS, rotationStages } from '../src/data/levelRotations.js';
+import { learnLevels, stepLevel } from '../src/lib/stepLevels.js';
 import { BUILD_WHY } from '../src/data/buildWhy.js';
 import { expandBuild, indexTalents } from '../src/lib/talents.js';
 import { classAbilities } from '../src/data/talents/index.js';
@@ -36,6 +37,16 @@ for (const cls of CLASSES) {
         if (at === undefined) { console.log(`  stage  ${key} L${level} "${title}": ${n} is not in the leveling build`); stageIssues++; }
         else if (at > level && !(saysLater && Number(saysLater[1]) >= at)) { console.log(`  stage  ${key} L${level} "${title}": ${n} is learned at ${at}`); stageIssues++; }
       }
+    }
+
+    // The Rotation tab only shows steps usable at your level: every stage needs something to show at its first level,
+    // and no step should be unusable forever (a talent the leveling build never takes).
+    const levels = learnLevels(cls, spec);
+    const all = rotationStages(cls, spec);
+    for (const st of all) {
+      const at = st.steps.map((s) => stepLevel(s.text, levels));
+      if (!at.some((l) => l <= st.level)) { console.log(`  stage  ${key} L${st.level} "${st.title}": nothing usable at level ${st.level}`); stageIssues++; }
+      st.steps.forEach((s, i) => { if (at[i] === Infinity) { console.log(`  stage  ${key} L${st.level} "${st.title}": never usable: ${s.text}`); stageIssues++; } });
     }
 
     const have = new Set([...spec.build, ...(spec.levelingBuild ?? [])].map((b) => b[0]));

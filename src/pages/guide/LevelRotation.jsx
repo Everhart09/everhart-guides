@@ -3,6 +3,7 @@ import { useSavedLevel } from '../../lib/useSavedLevel.js';
 import { Icon } from '../../components/icons.jsx';
 import { Rich } from '../../components/ui.jsx';
 import { rotationStages } from '../../data/levelRotations.js';
+import { learnLevels, stepLevel } from '../../lib/stepLevels.js';
 
 const MAX_LEVEL = 60;
 const abilitiesIn = (steps) => new Set(steps.flatMap((s) => s.text.split('**').filter((_, i) => i % 2)));
@@ -11,11 +12,20 @@ export default function LevelRotation({ cls, spec }) {
   const stages = useMemo(() => rotationStages(cls, spec), [cls, spec]);
   const [level, setLevel] = useSavedLevel(`rotation.${cls.id}/${spec.id}`, 1);
 
+  const levels = useMemo(() => learnLevels(cls, spec), [cls, spec]);
   const index = stages.reduce((found, s, i) => (s.level <= level ? i : found), 0);
   const stage = stages[index];
   const next = stages[index + 1];
-  const known = index > 0 ? abilitiesIn(stages.slice(0, index).flatMap((s) => s.steps)) : new Set();
-  const fresh = [...abilitiesIn(stage.steps)].filter((a) => !known.has(a));
+  // Only steps you can do at this level; the rest of the stage unlocks as you level through it.
+  const usable = (s) => stepLevel(s.text, levels) <= level;
+  const steps = stage.steps.filter(usable);
+  const end = next ? next.level - 1 : MAX_LEVEL;
+  const coming = stage.steps
+    .map((s) => ({ s, at: stepLevel(s.text, levels) }))
+    .filter(({ at }) => at > level && at <= end)
+    .sort((a, b) => a.at - b.at);
+  const known = index > 0 ? abilitiesIn(stages.slice(0, index).flatMap((s) => s.steps).filter(usable)) : new Set();
+  const fresh = [...abilitiesIn(steps)].filter((a) => !known.has(a));
   const pct = ((level - 1) / (MAX_LEVEL - 1)) * 100;
   const set = (v) => setLevel(Math.max(1, Math.min(MAX_LEVEL, v)));
 
@@ -70,10 +80,17 @@ export default function LevelRotation({ cls, spec }) {
             </div>
           )}
           {stage.tip && <p className="lr-tip"><Rich text={stage.tip} /></p>}
+          {coming.length > 0 && (
+            <p className="lr-next">
+              Coming up: {coming.map(({ s, at }, i) => (
+                <span key={s.text}>{i > 0 && ', '}<b>{[...abilitiesIn([s])].join(' / ') || 'next step'}</b> at {at}</span>
+              ))}
+            </p>
+          )}
           {next && <p className="lr-next">Next change at level {next.level}: <b>{next.title}</b></p>}
         </div>
         <ol className="prio lr-prio">
-          {stage.steps.map((s, i) => (
+          {steps.map((s, i) => (
             <li key={s.text}>
               <span className="prio-n">{i + 1}</span>
               <span className="lr-step">
